@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>윤준석 · 나만의 커리어 아카이브</title>
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-alt: #EFECE4;
+      --ink: #1A1D21;
+      --ink-muted: #5B616A;
+      --line: #DFDAD0;
+      --navy: #0E2A47;
+      --navy-soft: #E9EFF5;
+      --amber: #B86B11;
+      --amber-soft: #FDF3E6;
+      --green: #1E6B47;
+      --green-soft: #E8F4EE;
+      --shadow: 0 2px 10px rgba(14, 42, 71, 0.05);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121417;
+        --surface: #1A1D22;
+        --surface-alt: #23272E;
+        --ink: #EDEBE6;
+        --ink-muted: #9EA4AE;
+        --line: #2E333C;
+        --navy: #8AB4E8;
+        --navy-soft: #1C2736;
+        --amber: #E5A048;
+        --amber-soft: #2E2314;
+        --green: #58B98A;
+        --green-soft: #172B21;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    /* Editorial Dossier Header */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--amber) 100%);
+    }
+
+    .eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: clamp(24px, 4.5vw, 32px);
+      line-height: 1.25;
+      margin: 0 0 8px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      color: var(--ink-muted);
+      font-size: 14px;
+      margin: 0 0 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      border: 1px solid var(--line);
+    }
+
+    .pill.accent {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border-color: transparent;
+    }
+
+    /* Step Navigation */
+    .nav-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 12px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .nav-strip::-webkit-scrollbar { display: none; }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .nav-btn.active {
+        color: #101418;
+      }
+    }
+
+    /* Section Cards */
+    .step-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .step-section.hidden {
+      display: none;
+    }
+
+    .step-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .step-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--navy-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    h2 {
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 19px;
+      margin: 4px 0 0;
+      letter-spacing: -0.01em;
+    }
+
+    .week-tag {
+      font-size: 12px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Purpose Pyramid */
+    .purpose-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .purpose-card {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--navy);
+      border-radius: 10px;
+      padding: 13px 15px;
+      background: var(--bg);
+    }
+
+    .purpose-card.mid { border-left-color: #2E6F9E; }
+    .purpose-card.small { border-left-color: var(--amber); }
+
+    .purpose-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+
+    .purpose-text {
+      font-size: 15px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Two-column Grids */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+      .three-col {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+
+    .box-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 0 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rank-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 7px;
+    }
+
+    .rank-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .rank-num {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    /* Mindset Shift Cards */
+    .mindset-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mindset-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+    }
+
+    @media (min-width: 640px) {
+      .mindset-row {
+        grid-template-columns: 1fr 24px 1fr;
+        align-items: center;
+      }
+    }
+
+    .m-fixed {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .m-arrow {
+      text-align: center;
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .m-growth {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .tag-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 12.5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .tag.highlight {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* Challenge Checklist */
+    .challenge-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .challenge-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .ch-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--bg);
+      cursor: pointer;
+      user-select: none;
+      font-size: 13.5px;
+      transition: background 0.12s ease;
+    }
+
+    .ch-item input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--green);
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .ch-item.done {
+      background: var(--green-soft);
+      border-color: transparent;
+    }
+
+    .ch-item.done span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .progress-bar {
+      height: 7px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--green);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .note-banner {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 11px 14px;
+      margin-top: 12px;
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .action-link { color: #101418; }
+    }
+
+    /* Tables & Matrices */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--bg);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 520px;
+    }
+
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .eval-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .eval-best { color: var(--green); }
+    .eval-good { color: var(--navy); }
+    .eval-mid { color: var(--amber); }
+
+    /* Career Canvas Grid */
+    .canvas-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .canvas-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .canvas-cell {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 13px;
+    }
+
+    .canvas-cell-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .canvas-cell ul {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 13px;
+      display: grid;
+      gap: 4px;
+    }
+
+    /* Diary & Letter */
+    .letter-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 15px 17px;
+      font-family: "Hahmlet", "Pretendard", serif;
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .letter-box .letter-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="eyebrow">CAREER DESIGN ARCHIVE · 2026-2</div>
+      <h1>윤준석 · 나만의 커리어 아카이브</h1>
+      <p class="hero-sub">한양대학교 「AI시대의 커리어 디자인」(허제인 교수) — 커리어 디자인 5단계 기반 성장 기록</p>
+      <div class="meta-row">
+        <span class="pill accent">학번 2026056453</span>
+        <span class="pill">지향 직무: 생산관리 · 품질관리 · 제조 데이터 분석</span>
+        <span class="pill">핵심 키워드: 시스템 효율 · AI 활용 · 현장 실행</span>
+      </div>
+    </header>
+
+    <nav class="nav-strip" aria-label="단계 필터">
+      <button class="nav-btn active" data-filter="all">전체 보기</button>
+      <button class="nav-btn" data-filter="step1">1단계 현황</button>
+      <button class="nav-btn" data-filter="step2">2단계 목적</button>
+      <button class="nav-btn" data-filter="step3">3단계 개선</button>
+      <button class="nav-btn" data-filter="step4">4단계 목표</button>
+      <button class="nav-btn" data-filter="step5">5단계 테스트</button>
+    </nav>
+
+    <!-- STEP 1 -->
+    <section class="step-section" data-step="step1">
+      <div class="step-head">
+        <div>
+          <span class="step-badge">STEP 01</span>
+          <h2>나의 현황 파악하기</h2>
+        </div>
+        <span class="week-tag">3주차 · 자기진단 기반</span>
+      </div>
+      <div class="two-col">
+        <div class="box">
+          <div class="box-title">현재 강점과 관점</div>
+          <ul class="rank-list">
+            <li><span class="rank-num">+</span><span>문제의 원인을 구조와 시스템 효율 관점에서 바라보는 태도</span></li>
+            <li><span class="rank-num">+</span><span>AI·데이터 도구를 직접 두려워하기보다 실무 해결 수단으로 활용하려는 의지</span></li>
+            <li><span class="rank-num">+</span><span>제조 산업(반도체·자동차·배터리)과 공정/품질 직무에 대한 명확한 방향성</span></li>
+          </ul>
+        </div>
+        <div class="box">
+          <div class="box-title">보완이 필요한 현재 과제</div>
+          <ul class="rank-list">
+            <li><span class="rank-num">!</span><span>코딩·계산 등 이과적·정량 역량에 대한 초기 심리적 장벽</span></li>
+            <li><span class="rank-num">!</span><span>아르바이트·인턴·공모전 등 실제 사회 및 현장 경험 축적 필요</span></li>
+            <li><span class="rank-num">!</span><span>실전 영어 회화 및 공인 어학 성적 구체화</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2 -->
+    <section class="step-section" data-step="step2">
+      <div class="step-head">
+        <div>
+          <span class="step-badge">STEP 02</span>
+          <h2>커리어 목적 찾기 (대·중·소 목적)</h2>
+        </div>
+        <span class="week-tag">4주차 · 28가지 질문 &amp; 목적 체계</span>
+      </div>
+
+      <div class="purpose-grid" style="margin-bottom: 14px;">
+        <div class="purpose-card">
+          <div class="purpose-label">대목적 · 존재 이유</div>
+          <p class="purpose-text">효율적인 시스템을 만드는 데에 기여하는 사람이 되고 싶다.</p>
+        </div>
+        <div class="purpose-card mid">
+          <div class="purpose-label">중목적 · 산업·조직 내 역할</div>
+          <p class="purpose-text">기업 내에서 생산 효율과 품질을 높임으로써 효율적인 시스템에 기여하는 존재가 되고 싶다.</p>
+        </div>
+        <div class="purpose-card small">
+          <div class="purpose-label">소목적 · 구체적 직무 정체성</div>
+          <p class="purpose-text">데이터 역량을 갖춘 후 생산 데이터를 분석해 불량과 재고 낭비, 에너지 사용을 줄이는 생산관리 전문가가 되어 기업의 효율적인 체계 관리에 힘쓰는 존재가 되고 싶다.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="box">
+          <div class="box-title">관심 기업 Top 5</div>
+          <ol class="rank-list">
+            <li><span class="rank-num">1</span><span>삼성전자 <small style="color:var(--ink-muted)">(반도체 생산)</small></span></li>
+            <li><span class="rank-num">2</span><span>현대자동차 <small style="color:var(--ink-muted)">(자동차 제조)</small></span></li>
+            <li><span class="rank-num">3</span><span>SK하이닉스 <small style="color:var(--ink-muted)">(메모리 반도체)</small></span></li>
+            <li><span class="rank-num">4</span><span>LG에너지솔루션 <small style="color:var(--ink-muted)">(2차전지)</small></span></li>
+            <li><span class="rank-num">5</span><span>포스코 <small style="color:var(--ink-muted)">(철강)</small></span></li>
+          </ol>
+        </div>
+        <div class="box">
+          <div class="box-title">관심 직무 Top 5</div>
+          <ol class="rank-list">
+            <li><span class="rank-num">1</span><span>생산관리</span></li>
+            <li><span class="rank-num">2</span><span>품질관리</span></li>
+            <li><span class="rank-num">3</span><span>공정기술</span></li>
+            <li><span class="rank-num">4</span><span>생산기술</span></li>
+            <li><span class="rank-num">5</span><span>제조 데이터 분석</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3 -->
+    <section class="step-section" data-step="step3">
+      <div class="step-head">
+        <div>
+          <span class="step-badge">STEP 03</span>
+          <h2>커리어 개선하기 (마인드셋 &amp; 체질개선)</h2>
+        </div>
+        <span class="week-tag">5~6주차 · 고정관념 타파</span>
+      </div>
+
+      <div class="mindset-list" style="margin-bottom: 16px;">
+        <div class="mindset-row">
+          <div class="m-fixed">이과적 능력(코딩 등)을 키우기 어렵다</div>
+          <div class="m-arrow">→</div>
+          <div class="m-growth">AI 발전으로 직접 구현하지 않더라도 충분히 활용할 수 있다</div>
+        </div>
+        <div class="mindset-row">
+          <div class="m-fixed">실패가 두려워 망설여진다</div>
+          <div class="m-arrow">→</div>
+          <div class="m-growth">시도 자체가 경쟁력이며, 실패해도 부족한 점을 정확히 알 수 있다</div>
+        </div>
+        <div class="mindset-row">
+          <div class="m-fixed">계산에 약해 데이터 분석이 약할 것 같다</div>
+          <div class="m-arrow">→</div>
+          <div class="m-growth">계산은 AI·프로그램에 맡기고, 나는 해석과 의사결정에 집중한다</div>
+        </div>
+        <div class="mindset-row">
+          <div class="m-fixed">알바 등 사회 경험이 적어 시작이 두렵다</div>
+          <div class="m-arrow">→</div>
+          <div class="m-growth">언젠가는 해야 할 경험이므로 겁먹지 말고 작은 시도부터 시작한다</div>
+        </div>
+        <div class="mindset-row">
+          <div class="m-fixed">주변은 많이 하는데 나만 뒤처진 것 같다</div>
+          <div class="m-arrow">→</div>
+          <div class="m-growth">사람마다 속도가 다르니 남이 아닌 과거의 나와 비교한다</div>
+        </div>
+        <div class="mindset-row">
+          <div class="m-fixed">영어로 말할 상황이 두렵다</div>
+          <div class="m-arrow">→</div>
+          <div class="m-growth">곧 영어를 써야 하므로 두려움보다 개선하려는 태도를 택한다</div>
+        </div>
+        <div class="mindset-row">
+          <div class="m-fixed">이 분야가 정말 맞는 진로인지 확신이 없다</div>
+          <div class="m-arrow">→</div>
+          <div class="m-growth">직접 해봐야 알 수 있으니 고민 대신 현장에 부딪혀 본다</div>
+        </div>
+      </div>
+
+      <div class="three-col">
+        <div class="box">
+          <div class="box-title">일(직업) 체질개선</div>
+          <div class="tag-wrap">
+            <span class="tag">데이터로 불량 원인 찾기</span>
+            <span class="tag">엑셀·파이썬 데이터 다루기</span>
+            <span class="tag">제조기업 생산관리 인턴</span>
+            <span class="tag">스마트팩토리 프로젝트</span>
+            <span class="tag">생산·품질 자격증</span>
+            <span class="tag">데이터분석 자격증</span>
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-title">일 이외 체질개선</div>
+          <div class="tag-wrap">
+            <span class="tag">영어 회화</span>
+            <span class="tag">알바 경험</span>
+            <span class="tag">공모전</span>
+            <span class="tag">다전공</span>
+            <span class="tag">교양 수업</span>
+            <span class="tag">제2외국어</span>
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-title">취미 · 리프레시</div>
+          <div class="tag-wrap">
+            <span class="tag">게임</span>
+            <span class="tag">베이스</span>
+            <span class="tag">드라이브</span>
+            <span class="tag">친구들과 해외여행</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4 -->
+    <section class="step-section" data-step="step4">
+      <div class="step-head">
+        <div>
+          <span class="step-badge">STEP 04</span>
+          <h2>커리어 목표 만들기 (키워드 도출 · 자기 평가 · 역량 목표)</h2>
+        </div>
+        <span class="week-tag">6·9주차 · 9차시 실습 반영</span>
+      </div>
+
+      <div class="purpose-card" style="margin-bottom: 14px;">
+        <div class="purpose-label">4단계 핵심 커리어 목적 (PURPOSE)</div>
+        <p class="purpose-text">나의 커리어의 목적은 <strong>비효율과 불합리를 줄이는 데에 기여하는 존재</strong>로 있는 것입니다.</p>
+      </div>
+
+      <div class="box" style="margin-bottom: 14px;">
+        <div class="box-title">인생 회고에서 도출한 핵심 키워드</div>
+        <div class="three-col" style="margin-bottom: 10px;">
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--ink-muted); margin-bottom:4px;">꿈에서</div>
+            <div style="font-size:13px;">생명 · 동물 · 돌봄 · 기여 · 데이터 · 생산관리 · 전달</div>
+          </div>
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--ink-muted); margin-bottom:4px;">마음에 남은 것</div>
+            <div style="font-size:13px;">상상력 · 구조 설계 · 자연 · 여유 · 사람과 동물의 교감</div>
+          </div>
+          <div>
+            <div style="font-size:12px; font-weight:700; color:var(--ink-muted); margin-bottom:4px;">나의 뉴스</div>
+            <div style="font-size:13px;">직업 존중 · 동물 복지 · 생명 윤리 · 감사 · 현장 개선</div>
+          </div>
+        </div>
+        <div class="tag-wrap">
+          <span class="tag highlight">생명과 동물</span>
+          <span class="tag highlight">돌봄과 기여</span>
+          <span class="tag highlight">데이터로 개선하기</span>
+          <span class="tag highlight">일하는 사람 존중</span>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>목표 (키워드 조합)</th>
+              <th>들뜸</th>
+              <th>온화함</th>
+              <th>힘</th>
+              <th>행동</th>
+              <th>종합 만족도</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>① 제조 공정 데이터 분석가</strong> <small style="color:var(--ink-muted)">(데이터 × 현장 개선)</small></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+            </tr>
+            <tr>
+              <td><strong>② 스마트팩토리 생산관리자</strong> <small style="color:var(--ink-muted)">(생산관리 × 데이터)</small></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+            </tr>
+            <tr>
+              <td><strong>③ 유기동물 보호소 정기 봉사</strong> <small style="color:var(--ink-muted)">(돌봄 × 동물 복지)</small></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+            </tr>
+            <tr>
+              <td><strong>④ 수요 예측 데이터 사이언티스트</strong> <small style="color:var(--ink-muted)">(상상력 × 데이터)</small></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+              <td><span class="eval-badge eval-mid">△</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+            </tr>
+            <tr>
+              <td><strong>⑤ 품질관리(QC) 엔지니어</strong> <small style="color:var(--ink-muted)">(현장 개선 × 기여)</small></td>
+              <td><span class="eval-badge eval-mid">△</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+            </tr>
+            <tr>
+              <td><strong>⑥ 보호소 입양 데이터 재능기부</strong> <small style="color:var(--ink-muted)">(데이터 × 동물)</small></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+              <td><span class="eval-badge eval-good">○</span></td>
+              <td><span class="eval-badge eval-best">◎</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="three-col">
+        <div class="box">
+          <div class="box-title">목표 자격증</div>
+          <div class="tag-wrap">
+            <span class="tag highlight">ADsP</span>
+            <span class="tag highlight">SQLD</span>
+            <span class="tag highlight">품질경영기사</span>
+            <span class="tag">컴퓨터활용능력 1급</span>
+            <span class="tag">6시그마 GB</span>
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-title">핵심 교육·실무 역량</div>
+          <div class="tag-wrap">
+            <span class="tag">파이썬 데이터 분석</span>
+            <span class="tag">스마트팩토리 교육</span>
+            <span class="tag">엑셀 실무</span>
+            <span class="tag">SCM·물류 수업</span>
+            <span class="tag">품질관리 기초</span>
+          </div>
+        </div>
+        <div class="box">
+          <div class="box-title">어학 목표</div>
+          <div class="tag-wrap">
+            <span class="tag highlight">토익 940 (재취득)</span>
+            <span class="tag">오픽 IM2</span>
+            <span class="tag">토익스피킹 Lv6</span>
+            <span class="tag">JLPT N3</span>
+            <span class="tag">DELE (스페인어)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5 -->
+    <section class="step-section" data-step="step5">
+      <div class="step-head">
+        <div>
+          <span class="step-badge">STEP 05</span>
+          <h2>커리어 테스트하기 &amp; 실험 · GAP 분석 · 생애 설계</h2>
+        </div>
+        <span class="week-tag">9주차 · 9차시 실습 반영</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>실험 목표</th>
+              <th>확인할 포인트</th>
+              <th>실험 방법</th>
+              <th>상담 상대 · 실험처</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 제조 공정 데이터 분석가</strong></td>
+              <td>데이터 분석에 몰입할 수 있는지</td>
+              <td>KAMP 공개 제조 데이터로 불량 원인 분석 모의실험</td>
+              <td>학과 교수님·현직 선배 · KAMP 공개 데이터셋</td>
+            </tr>
+            <tr>
+              <td><strong>2. 스마트팩토리 생산관리자</strong></td>
+              <td>현장 근무·교대 생활이 맞는지</td>
+              <td>방학 중 스마트공장 견학, 단기 생산직 알바</td>
+              <td>교내 진로·취업 상담센터 · 지역 산업단지</td>
+            </tr>
+            <tr>
+              <td><strong>3. 유기동물 보호소 정기 봉사</strong></td>
+              <td>돌봄을 꾸준히 이어갈 수 있는지</td>
+              <td>월 2회 견사 청소·산책 봉사 3개월 지속</td>
+              <td>봉사 동아리 선배 · 시·구 동물보호센터</td>
+            </tr>
+            <tr>
+              <td><strong>4. 보호소 입양 데이터 재능기부</strong></td>
+              <td>내 데이터 역량이 도움이 되는지</td>
+              <td>입양률·보호 기간 데이터 엑셀 정리 및 공유</td>
+              <td>보호센터 담당자 · 봉사 중인 동물보호센터</td>
+            </tr>
+            <tr>
+              <td><strong>5. 수요 예측 데이터 사이언티스트</strong></td>
+              <td>모델링에서 사명감을 느끼는지</td>
+              <td>데이콘(DACON) 수요 예측 경진대회 팀 참가</td>
+              <td>같은 분야 현직자/선배 · 데이콘 경진대회</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="box" style="margin-bottom: 14px;">
+        <div class="box-title">커리어 디자인 캔버스 (Career Design Canvas)</div>
+        <div class="canvas-grid">
+          <div class="canvas-cell">
+            <div class="canvas-cell-title">1. 목표</div>
+            <ul>
+              <li>제조 공정 데이터 분석가</li>
+              <li>데이터로 유기동물 보호 기여</li>
+              <li>장기: 스마트팩토리 생산관리자, 수요 예측 사이언티스트</li>
+            </ul>
+          </div>
+          <div class="canvas-cell">
+            <div class="canvas-cell-title">2. 커리어 목적</div>
+            <ul>
+              <li>비효율과 불합리 줄이기</li>
+              <li>데이터로 현장 개선하기</li>
+              <li>일하는 사람 존중 · 생명/동물 돌봄</li>
+            </ul>
+          </div>
+          <div class="canvas-cell">
+            <div class="canvas-cell-title">3. 커리어 홍보 활동</div>
+            <ul>
+              <li>KAMP 분석 결과 포트폴리오화</li>
+              <li>데이콘 참가 결과 공유</li>
+              <li>재능기부 사례 블로그 기록</li>
+            </ul>
+          </div>
+          <div class="canvas-cell">
+            <div class="canvas-cell-title">4. 대인관계</div>
+            <ul>
+              <li>학과 교수님, 제조업 현직 선배</li>
+              <li>보호센터 담당자, 봉사 동아리 선배</li>
+            </ul>
+          </div>
+          <div class="canvas-cell">
+            <div class="canvas-cell-title">5. 얻을 수 있는 것</div>
+            <ul>
+              <li>현장 비효율 개선 보람</li>
+              <li>데이터 역량으로 동물 복지 기여</li>
+              <li>제조·데이터 전문성과 안정된 소득</li>
+            </ul>
+          </div>
+          <div class="canvas-cell">
+            <div class="canvas-cell-title">6. 핵심자원</div>
+            <ul>
+              <li>생산관리 전공 지식</li>
+              <li>데이터 분석(엑셀·파이썬)</li>
+              <li>구조 설계력·상상력 · 동물 애정</li>
+            </ul>
+          </div>
+          <div class="canvas-cell">
+            <div class="canvas-cell-title">7. 핵심활동</div>
+            <ul>
+              <li>제조 데이터 불량 원인 분석</li>
+              <li>스마트공장 견학 · 수요 예측 모델링</li>
+              <li>보호소 봉사 · 입양 데이터 재능기부</li>
+            </ul>
+          </div>
+          <div class="canvas-cell">
+            <div class="canvas-cell-title">8. 핵심 파트너</div>
+            <ul>
+              <li>KAMP · 지역 스마트공장</li>
+              <li>데이콘(DACON) · 시/구 동물보호센터</li>
+              <li>교내 진로·취업 상담센터</li>
+            </ul>
+          </div>
+          <div class="canvas-cell">
+            <div class="canvas-cell-title">9. 희생되어야 할 것들</div>
+            <ul>
+              <li>다른 데에 쓸 개인 시간</li>
+              <li>어릴 적 꿈을 직접 직업으로 삼는 것</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="box" style="margin-bottom: 14px;">
+        <div class="box-title">
+          <span>역량 GAP 분석 &amp; 보완 전략 (희망 직무: 제조 공정 데이터 분석가)</span>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--amber);">총 약 2년 3개월 · 49만 원</span>
+        </div>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>직무요구 Skill</th>
+                <th>요구/현재</th>
+                <th>목표설정 &amp; 달성방법</th>
+                <th>기간 · 예산</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>데이터 분석 (파이썬·SQL)</strong></td>
+                <td>상 / 하</td>
+                <td>SQLD 취득 (온라인 강의 + KAMP 데이터 실습)</td>
+                <td>6개월 · 15만 원</td>
+              </tr>
+              <tr>
+                <td><strong>통계·품질 분석</strong></td>
+                <td>상 / 중</td>
+                <td>6시그마 GB 취득 (온라인 과정 + DMAIC 보고서)</td>
+                <td>2개월 · 12만 원</td>
+              </tr>
+              <tr>
+                <td><strong>제조 공정 이해</strong></td>
+                <td>중 / 중</td>
+                <td>공정 흐름 설명 가능 (전공 수업 + 스마트공장 견학)</td>
+                <td>1년 · 5만 원</td>
+              </tr>
+              <tr>
+                <td><strong>예측 모델링 (머신러닝)</strong></td>
+                <td>중 / 하</td>
+                <td>경진대회 1회 완주 (데이콘 수요 예측 대회 참가)</td>
+                <td>4개월 · 10만 원</td>
+              </tr>
+              <tr>
+                <td><strong>시각화·보고서 작성</strong></td>
+                <td>중 / 하</td>
+                <td>대시보드 포트폴리오 1건 (파워BI + 입양 데이터)</td>
+                <td>3개월 · 7만 원</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="box" style="margin-bottom: 14px;">
+        <div class="box-title">생애 주기별 로드맵 (20대 ~ 70대)</div>
+        <div class="table-wrap" style="margin-bottom:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>연령</th>
+                <th>중요 목표</th>
+                <th>일 · 학습</th>
+                <th>봉사 · 삶</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>20대</strong></td>
+                <td>취업</td>
+                <td>스펙·자격증, 전공 공부</td>
+                <td>동물 봉사 참여, 국내·해외 여행</td>
+              </tr>
+              <tr>
+                <td><strong>30대</strong></td>
+                <td>경제적 자립 후 가치 실현</td>
+                <td>공정 데이터 실무, 머신러닝·SPC 심화</td>
+                <td>가정 꾸리기, 비상금·저축, 취미 운동</td>
+              </tr>
+              <tr>
+                <td><strong>40대</strong></td>
+                <td>경제적 안정</td>
+                <td>분석팀 리더 성장, 리더십·관리 역량</td>
+                <td>입양 데이터 재능기부, 내 집 마련·반려동물</td>
+              </tr>
+              <tr>
+                <td><strong>50대</strong></td>
+                <td>전문가로 현장 개선 기여</td>
+                <td>스마트팩토리 개선 총괄, 산업 AI 습득</td>
+                <td>보호소 운영 개선 자문, 후배 멘토</td>
+              </tr>
+              <tr>
+                <td><strong>60대</strong></td>
+                <td>경험의 사회 환원</td>
+                <td>은퇴 후 자문·멘토 활동, 강의 준비</td>
+                <td>유기동물 임시보호, 공기 좋은 교외 이사</td>
+              </tr>
+              <tr>
+                <td><strong>70대</strong></td>
+                <td>건강하고 여유로운 노후</td>
+                <td>완전 은퇴, 요리 등 배움</td>
+                <td>자산 일부 동물단체 기부, 요리·독서 여유</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-bottom: 14px;">
+        <div class="letter-box">
+          <div class="letter-date">미래 일기 · 203x년 x월 x일</div>
+          오늘은 주말이라서 동물 보호 봉사활동을 하러 갔다. 이 보호소는 내가 재능기부로 관리 시스템을 구축해 준 곳이었다. 이곳에서 오늘 나는 동물들을 관리하기에 힘썼다. 나의 직업 커리어와 나의 삶의 목표가 연결되는 활동인지라 기분이 좋았다. 앞으로도 이렇게 큰 삶의 목표를 기반으로 지금의 목표와 과거에 가졌던 생명에 대한 목표를 합응시켜 가치 있는 삶을 살도록 하겠다.
+        </div>
+        <div class="letter-box" style="border-left-color: var(--navy);">
+          <div class="letter-date">나에게 보내는 응원 메시지 · 윤준석에게</div>
+          여태까지 많은 꿈들이 있었지만, 지금 너는 그 꿈들을 내려놓은 게 아니라, 생명을 아끼고 사람을 존중하는 마음으로 지금의 길에 담아 온 거야. 아직 데이터 분석의 기술적인 부분들이 서툴더라도 앞으로의 너는 훨씬 숙련된 사람이 되어 있을 거라 믿으마. 그리고 너의 생명을 위하던 삶의 목표를 묵히지 말고 표출하며 살아가길 바라. 그것도 너를 이룬 가치관 중 하나니까. 너의 삶의 목표를 실현하는 삶을 살길 바라.
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">
+          <span>대학 졸업 전 도전과제 15선</span>
+          <span id="progress-label" style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--green);">0 / 15 완료</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <div class="challenge-grid" id="challenge-grid"></div>
+      </div>
+
+      <div class="note-banner">
+        💡 체크 상태는 현재 브라우저에 자동 저장됩니다.
+      </div>
+    </section>
+
+    <div class="footer-actions">
+      <span>커리어디자인1 기말대체과제 아카이브 · 윤준석</span>
+      <span>한양대학교 AI시대의 커리어 디자인 · 2026-2</span>
+    </div>
+  </div>
+
+  <script>
+    const CHALLENGES = [
+      "1. 친구들과 일본 여행 가기",
+      "2. 스마트팩토리 생산관리 분야 인턴 수행하기",
+      "3. KAMP 공개 제조 데이터로 불량 원인 분석 프로젝트 완성하기",
+      "4. 데이터 분석 관련 자격증",
+      "5. 데이콘(DACON) 수요 예측 경진대회에 팀으로 참가하기",
+      "6. 대학생 공모전에 팀으로 나가 수상해 보기",
+      "7. 지역 산업단지 스마트공장 견학 가 보기",
+      "8. 방학 중 아르바이트로 직접 소득 마련하기",
+      "9. 동물보호센터에서 월 2회 봉사를 1년 이상 이어가기",
+      "10. 보호소 입양 데이터를 정리해 재능기부하기",
+      "11. 학회 활동하기",
+      "12. 영어 회화 공부해서 토플, 오픽 점수 받기",
+      "13. QC 엔지니어 준비로 품질경영기사 자격증 도전하기",
+      "14. 국내 기차 여행 떠나 보기",
+      "15. 유럽 배낭여행 가 보기"
+    ];
+
+    const grid = document.getElementById("challenge-grid");
+    const fill = document.getElementById("progress-fill");
+    const label = document.getElementById("progress-label");
+
+    function updateProgress() {
+      let done = 0;
+      CHALLENGES.forEach((_, idx) => {
+        if (localStorage.getItem("challenge_" + idx) === "1") done++;
+      });
+      const pct = Math.round((done / CHALLENGES.length) * 100);
+      fill.style.width = pct + "%";
+      label.textContent = done + " / " + CHALLENGES.length + " 완료";
+    }
+
+    CHALLENGES.forEach((text, idx) => {
+      const key = "challenge_" + idx;
+      const isDone = localStorage.getItem(key) === "1";
+
+      const item = document.createElement("label");
+      item.className = "ch-item" + (isDone ? " done" : "");
+
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = isDone;
+
+      const span = document.createElement("span");
+      span.textContent = text;
+
+      cb.addEventListener("change", () => {
+        localStorage.setItem(key, cb.checked ? "1" : "0");
+        item.classList.toggle("done", cb.checked);
+        updateProgress();
+      });
+
+      item.appendChild(cb);
+      item.appendChild(span);
+      grid.appendChild(item);
+    });
+
+    updateProgress();
+
+    // Step filter tabs (sessionStorage)
+    const buttons = document.querySelectorAll(".nav-btn");
+    const sections = document.querySelectorAll(".step-section");
+
+    function applyFilter(filter) {
+      buttons.forEach(b => b.classList.toggle("active", b.dataset.filter === filter));
+      sections.forEach(sec => {
+        sec.classList.toggle("hidden", filter !== "all" && sec.dataset.step !== filter);
+      });
+      try { sessionStorage.setItem("archive_tab", filter); } catch (e) {}
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+    });
+
+    try {
+      const savedTab = sessionStorage.getItem("archive_tab");
+      if (savedTab) applyFilter(savedTab);
+    } catch (e) {}
+  </script>
+</body>
+</html>
